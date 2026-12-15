@@ -458,15 +458,19 @@ src="https://www.facebook.com/tr?id=1476304891102621&ev=PageView&noscript=1"
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg></span>
       WhatsApp | Habla con un agente<span class="dots">⋮</span>
     </a>
-    <a class="link" style="--i:1" href="https://www.facebook.com/profile.php?id=61591171529630" target="_blank" rel="noopener">
+    <a class="link" style="--i:1" href="sms:+18136569375?&amp;body=Hola%20Estrella%20Insurance%20375%2C%20quiero%20una%20cotizaci%C3%B3n.">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4.5 3.5V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01"/></svg></span>
+      SMS | Envíanos un mensaje de texto<span class="dots">⋮</span>
+    </a>
+    <a class="link" style="--i:2" href="https://www.facebook.com/profile.php?id=61591171529630" target="_blank" rel="noopener">
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v4h3v7h4v-7h3l1-4h-4V8a1 1 0 0 1 1-1h3V3h-3a5 5 0 0 0-5 5v2H7"/></svg></span>
       Facebook - Estrella Insurance 375<span class="dots">⋮</span>
     </a>
-    <a class="link" style="--i:2" href="https://www.instagram.com/estrellainsurance375" target="_blank" rel="noopener">
+    <a class="link" style="--i:3" href="https://www.instagram.com/estrellainsurance375" target="_blank" rel="noopener">
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.2"/><path d="M16.5 7.5v.01"/></svg></span>
       Instagram - Estrella Insurance 375<span class="dots">⋮</span>
     </a>
-    <a class="link" style="--i:3" href="https://agents.estrellainsurance.com/es-us/fl/brandon/375.html" target="_blank" rel="noopener">
+    <a class="link" style="--i:4" href="https://agents.estrellainsurance.com/es-us/fl/brandon/375.html" target="_blank" rel="noopener">
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 20.5 7.3v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 16v.01M12 13a2 2 0 0 0 .9-3.8 2 2 0 0 0-2.5.6"/></svg></span>
       Más información - Estrella Insurance 375<span class="dots">⋮</span>
     </a>
@@ -563,7 +567,10 @@ src="https://www.facebook.com/tr?id=1476304891102621&ev=PageView&noscript=1"
     const a = e.target.closest("a[href]");
     if (!a) return;
     const href = a.getAttribute("href");
-    if (href.startsWith("tel:")) {
+    if (href.startsWith("sms:")) {
+      track("Contact", "SMS", "click_sms");
+      track("SMSClick", "SMS | Envíanos un mensaje de texto", "sms_click", true);
+    } else if (href.startsWith("tel:")) {
       track("Contact", "Llamar", "click_llamar");
       track("LlamarClick", "Llamar", "llamar_click", true);
     } else if (a.classList.contains("promo-btn")) {
