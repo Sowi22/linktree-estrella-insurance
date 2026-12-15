@@ -299,6 +299,7 @@ src="https://www.facebook.com/tr?id=1476304891102621&ev=PageView&noscript=1"
     position: fixed; left: 50%; bottom: 0; z-index: 31; width: 100%; max-width: 580px;
     transform: translate(-50%, 105%); transition: transform .28s cubic-bezier(.2,.8,.2,1);
     background: #fff; border-radius: 24px 24px 0 0; padding: 22px 22px calc(22px + env(safe-area-inset-bottom));
+    max-height: 92vh; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain;
   }
   .open .sheet-bg { opacity: 1; pointer-events: auto; }
   .open .sheet { transform: translate(-50%, 0); }
@@ -323,6 +324,72 @@ src="https://www.facebook.com/tr?id=1476304891102621&ev=PageView&noscript=1"
   .submit:disabled { opacity: .7; cursor: wait; }
   .sheet .form-status { margin: 10px 0 0; text-align: center; font-size: 13px; min-height: 1em; }
   .sheet .form-status.error { color: #c62828; }
+
+  /* ===== Ventana de agradecimiento ===== */
+  .thanks { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; pointer-events: none; }
+  .thanks-bg {
+    position: absolute; inset: 0; background: rgba(6,40,22,.55);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    opacity: 0; transition: opacity .35s ease;
+  }
+  .thanks-card {
+    position: relative; overflow: hidden; width: 100%; max-width: 420px; text-align: center;
+    padding: 34px 26px 26px; border-radius: 28px; background: #fff;
+    box-shadow: 0 30px 80px rgba(6,40,22,.45), 0 0 0 1px rgba(15,157,72,.12);
+    opacity: 0; transform: translateY(70px) scale(.92);
+    transition: transform .6s cubic-bezier(.2,1.2,.3,1), opacity .35s ease;
+  }
+  .thanks.show { pointer-events: auto; }
+  .thanks.show .thanks-bg { opacity: 1; }
+  .thanks.show .thanks-card { opacity: 1; transform: none; }
+  .thanks-card::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 120px;
+    background: linear-gradient(135deg, #0f9d48, #19b85a 55%, #0b7d39);
+  }
+  .thanks-card::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%);
+    transform: translateX(-120%);
+  }
+  .thanks.show .thanks-card::after { animation: shine 2.6s ease-in-out .7s 2; }
+  .thanks-check {
+    position: relative; width: 92px; height: 92px; margin: 18px auto 16px; border-radius: 50%;
+    background: #fff; display: grid; place-items: center;
+    box-shadow: 0 10px 26px rgba(15,157,72,.35), 0 0 0 6px rgba(255,255,255,.6);
+  }
+  .thanks-check svg { width: 56px; height: 56px; }
+  .thanks-check circle { stroke: #0f9d48; stroke-width: 3; fill: none; stroke-dasharray: 145; stroke-dashoffset: 145; }
+  .thanks-check path { stroke: #0f9d48; stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 40; }
+  .thanks.show .thanks-check circle { animation: draw .6s .35s ease forwards; }
+  .thanks.show .thanks-check path { animation: draw .45s .85s ease forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .thanks-stars { position: relative; color: #ffcf33; font-size: 18px; letter-spacing: 5px; margin-bottom: 6px; }
+  .thanks-card h3 { position: relative; font-size: 25px; line-height: 1.2; font-weight: 700; letter-spacing: -.3px; color: var(--text); }
+  .thanks-card h3 em { font-style: normal; color: var(--green); }
+  .thanks-card p { position: relative; color: #4f5f55; font-size: 15.5px; line-height: 1.55; margin: 12px auto 0; max-width: 330px; }
+  .thanks-card p b { color: var(--green); font-weight: 600; }
+  .thanks-meta {
+    position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 18px 0 22px;
+  }
+  .thanks-meta span {
+    display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 999px;
+    background: #effaf3; color: var(--green-dark); font-size: 12.5px; font-weight: 600;
+  }
+  .thanks-btn {
+    position: relative; width: 100%; height: 52px; border: 0; border-radius: 999px; cursor: pointer;
+    background: linear-gradient(90deg, #0f9d48, #19b85a); color: #fff; font: 700 16px "DM Sans", sans-serif;
+    box-shadow: 0 10px 22px rgba(15,157,72,.35); transition: transform .2s;
+  }
+  .thanks-btn:hover { transform: translateY(-2px); }
+  .thanks-btn:active { transform: scale(.97); }
+  .thanks-foot { position: relative; margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+  .thanks-foot a { color: var(--green); font-weight: 600; text-decoration: none; }
+  .spark { position: absolute; width: 8px; height: 8px; border-radius: 2px; opacity: 0; pointer-events: none; }
+  .thanks.show .spark { animation: spark 1.4s cubic-bezier(.2,.8,.2,1) forwards; }
+  @keyframes spark {
+    0% { opacity: 1; transform: translate(0,0) rotate(0); }
+    100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)); }
+  }
 
   .toast {
     position: fixed; left: 50%; top: 20px; transform: translate(-50%, -150%); z-index: 40;
@@ -437,8 +504,12 @@ src="https://www.facebook.com/tr?id=1476304891102621&ev=PageView&noscript=1"
       <input id="name" name="name" required autocomplete="name" placeholder="Tu nombre">
     </div>
     <div class="field">
-      <label for="phone">Teléfono</label>
-      <input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="(000) 000-0000">
+      <label for="phone">Celular</label>
+      <input id="phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="(000) 000-0000">
+    </div>
+    <div class="field">
+      <label for="email">Correo electrónico</label>
+      <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="tucorreo@ejemplo.com">
     </div>
     <div class="field">
       <label>¿Qué seguro te interesa?</label>
@@ -457,6 +528,25 @@ src="https://www.facebook.com/tr?id=1476304891102621&ev=PageView&noscript=1"
     <button class="cta submit" type="submit">Enviar</button>
     <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
   </form>
+</div>
+
+<!-- Ventana de agradecimiento -->
+<div class="thanks" id="thanks" role="dialog" aria-modal="true" aria-labelledby="thanksTitle" aria-hidden="true">
+  <div class="thanks-bg" data-close-thanks></div>
+  <div class="thanks-card">
+    <div class="thanks-check">
+      <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="23"/><path d="M17 29l7.5 7.5L39 21"/></svg>
+    </div>
+    <div class="thanks-stars">★★★★★</div>
+    <h3 id="thanksTitle">¡Gracias por confiar en <em>Estrella Insurance 375</em>!</h3>
+    <p id="thanksText">Recibimos tu solicitud. Uno de nuestros <b>agentes licenciados</b> se pondrá en contacto contigo muy pronto para ofrecerte la mejor protección al mejor precio.</p>
+    <div class="thanks-meta">
+      <span>✓ Cotización sin costo</span>
+      <span>✓ Español &amp; English</span>
+    </div>
+    <button class="thanks-btn" type="button" data-close-thanks>Perfecto, gracias</button>
+    <p class="thanks-foot">¿Lo necesitas ya? Llámanos al <a href="tel:+18136569375">+1 (813) 656-9375</a></p>
+  </div>
 </div>
 
 <div class="toast" id="toast">Enlace copiado</div>
@@ -508,7 +598,9 @@ src="https://www.facebook.com/tr?id=1476304891102621&ev=PageView&noscript=1"
       subject: "Nuevo cliente desde el Linktree - " + nombre,
       from_name: "Linktree Estrella Insurance 375",
       Nombre: nombre,
-      "Teléfono": f.phone.value.trim(),
+      Celular: f.phone.value.trim(),
+      Correo: f.email.value.trim(),
+      replyto: f.email.value.trim(),
       Seguro: tipos || "No indicó",
       Comentario: f.msg.value.trim() || "Sin comentario",
       botcheck: false
@@ -529,8 +621,8 @@ src="https://www.facebook.com/tr?id=1476304891102621&ev=PageView&noscript=1"
       track("Lead", "Formulario - Déjanos tus datos" + (tipos ? " (" + tipos + ")" : ""), "generate_lead");
       track("FormularioEnviado", "Déjanos tus datos" + (tipos ? " (" + tipos + ")" : ""), "formulario_enviado", true);
       f.reset();
-      formStatus.textContent = "¡Gracias! Recibimos tus datos y te contactaremos pronto.";
-      setTimeout(() => wrap.classList.remove("open"), 2200);
+      wrap.classList.remove("open");
+      setTimeout(() => showThanks(nombre), 300);
     } catch (_) {
       formStatus.textContent = "No se pudo enviar. Intenta de nuevo o llámanos al +1 (813) 656-9375.";
       formStatus.className = "form-status error";
@@ -539,6 +631,35 @@ src="https://www.facebook.com/tr?id=1476304891102621&ev=PageView&noscript=1"
       btn.textContent = "Enviar";
     }
   };
+
+  // ===== Ventana de agradecimiento =====
+  const thanks = document.getElementById("thanks");
+  const showThanks = nombre => {
+    const primer = (nombre || "").split(" ")[0];
+    const t = document.getElementById("thanksTitle");
+    t.innerHTML = primer
+      ? "¡Gracias, <em></em>!"
+      : "¡Gracias por confiar en <em>Estrella Insurance 375</em>!";
+    if (primer) t.querySelector("em").textContent = primer.charAt(0).toUpperCase() + primer.slice(1).toLowerCase();
+    const card = thanks.querySelector(".thanks-card");
+    card.querySelectorAll(".spark").forEach(s => s.remove());
+    const colores = ["#0f9d48", "#19b85a", "#ffcf33", "#ffe27a", "#0b7d39"];
+    for (let n = 0; n < 22; n++) {
+      const s = document.createElement("span");
+      s.className = "spark";
+      const ang = Math.random() * Math.PI * 2, dist = 90 + Math.random() * 110;
+      s.style.cssText = `left:50%;top:82px;background:${colores[n % colores.length]};` +
+        `--x:${Math.cos(ang) * dist}px;--y:${Math.sin(ang) * dist}px;--r:${Math.random() * 540}deg;animation-delay:${.6 + Math.random() * .3}s`;
+      card.appendChild(s);
+    }
+    thanks.classList.remove("show"); void thanks.offsetWidth;
+    thanks.classList.add("show");
+    thanks.setAttribute("aria-hidden", "false");
+    setTimeout(() => thanks.querySelector(".thanks-btn").focus(), 400);
+  };
+  const hideThanks = () => { thanks.classList.remove("show"); thanks.setAttribute("aria-hidden", "true"); };
+  thanks.querySelectorAll("[data-close-thanks]").forEach(el => el.onclick = hideThanks);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") hideThanks(); });
 
   // al terminar la entrada, libera el transform para el hover
   document.querySelectorAll(".link").forEach(a => {
